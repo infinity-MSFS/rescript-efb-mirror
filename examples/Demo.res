@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // Minimal demo showing the same component working in both modes.
 
 module SharedEfb = {

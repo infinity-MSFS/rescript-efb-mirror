@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // In-memory key/value store mirroring the manager's authoritative state.
 //
 // Two flat dicts (sim, ui) plus per-key subscriber lists. Designed for

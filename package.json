@@ -18,7 +18,8 @@
   "scripts": {
     "build": "rescript",
     "clean": "rescript clean",
-    "watch": "rescript watch"
+    "watch": "rescript watch",
+    "prepack": "rescript"
   },
   "keywords": [
     "rescript",

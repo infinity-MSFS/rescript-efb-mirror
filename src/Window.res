@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // Minimal `window` bindings used by EfbPairing. `@rescript/core` doesn't
 // ship DOM bindings out of the box; rather than pulling in Webapi we
 // expose only the surface we use.

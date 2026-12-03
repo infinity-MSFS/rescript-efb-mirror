@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // Public hooks. Every hook reads from the local store; the WS client
 // (in Mirror mode) or a `SimPublisher` component (in InSim mode) is what
 // keeps the store hydrated.

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // React context provider for the EFB mirror library. Owns the store and (in
 // Mirror mode) the WS client. EFB components below this consume both via the
 // hooks in EfbHooks.

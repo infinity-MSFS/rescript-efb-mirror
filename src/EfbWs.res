@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // Tiny WebSocket client. Connects, parses incoming JSON frames into store
 // mutations, exposes a `send` for the hooks layer. Auto-reconnects with
 // exponential backoff (capped at 30 s).

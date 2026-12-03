@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // Minimal WebSocket bindings — just what EfbWs needs. Browsers and the MSFS
 // in-game WebView both implement the standard WHATWG WebSocket API.
 

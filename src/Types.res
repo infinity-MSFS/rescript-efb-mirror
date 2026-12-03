@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // Shared types for the EFB mirror library.
 //
 // Frame shapes match `rescript-efb-mirror/DESIGN.md` 1-for-1. Keep this file

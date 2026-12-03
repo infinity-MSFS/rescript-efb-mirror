@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // One-time pairing screen for the mirror SPA. The user lands here on first
 // visit, pastes the token shown in the manager UI, and the credentials are
 // stashed in localStorage so subsequent loads skip straight to the EFB.

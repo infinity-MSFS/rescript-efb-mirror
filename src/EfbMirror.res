@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Infinity Simulations LLC.
+// SPDX-License-Identifier: MIT
+
 // Public entry point. Consumers usually import this module and reach for
 // `EfbMirror.Provider`, `EfbMirror.Hooks.useUiState`, etc.
 

@@ -6,3 +6,4 @@ lib/
 .DS_Store
 DESIGN.md
 HANDOFF.md
+*.res.mjs
