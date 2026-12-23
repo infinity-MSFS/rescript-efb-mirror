@@ -29,6 +29,20 @@ type t = {
   // since connect" indicator without subscribing to every key.
   mutable wildcardSim: array<listener>,
   mutable wildcardUi: array<listener>,
+  // The ui map of the LAST SNAPSHOT, as the manager sent it. A snapshot is a
+  // replay of whatever the manager kept, however old: a client that owns a
+  // key, or that acts on one as a request, tells a replayed value from a live
+  // one by this (`snapshotUi`). Set before the snapshot's values are applied,
+  // so a reader woken by them already sees it.
+  mutable uiSnapshot: dict<JSON.t>,
+  // The ui keys a LIVE delta has carried since the last snapshot: a value
+  // under one of them was written by a client while this one was connected,
+  // not replayed (`isLive`). Emptied by every snapshot.
+  mutable uiLive: dict<bool>,
+  // How many snapshots have been applied: 0 until the manager has answered.
+  mutable snapshots: int,
+  // Fired after each snapshot has been applied.
+  mutable snapshotListeners: array<listener>,
 }
 
 let make = (): t => {
@@ -36,6 +50,10 @@ let make = (): t => {
   ui: {values: Dict.make(), subs: Dict.make()},
   wildcardSim: [],
   wildcardUi: [],
+  uiSnapshot: Dict.make(),
+  uiLive: Dict.make(),
+  snapshots: 0,
+  snapshotListeners: [],
 }
 
 @inline
@@ -148,6 +166,9 @@ let applySnapshot = (
   ~sim: dict<JSON.t>,
   ~ui: dict<JSON.t>,
 ) => {
+  store.uiSnapshot = ui
+  store.uiLive = Dict.make()
+  store.snapshots = store.snapshots + 1
   // Reuse applyDelta to get per-key change detection + notifications. For
   // initial connect this means firing a notification per known key, which
   // is exactly what we want — useSyncExternalStore consumers re-render
@@ -174,4 +195,31 @@ let applySnapshot = (
   )
   ui->Dict.toArray->Array.forEach(((k, v)) => Dict.set(mergedUi, k, v))
   applyDelta(store, #ui, mergedUi)
+  // A copy: a listener may unsubscribe as it runs.
+  notify(store.snapshotListeners->Array.copy)
+}
+
+/// A ui delta off the wire, as a client wrote it just now: `applyDelta`, with
+/// its keys marked live first, so a reader the change wakes already sees it.
+let applyLiveUi = (store: t, data: dict<JSON.t>) => {
+  data->Dict.keysToArray->Array.forEach(k => store.uiLive->Dict.set(k, true))
+  applyDelta(store, #ui, data)
+}
+
+/// Whether the value now under a ui key was written while this client was
+/// connected. False for one the last snapshot brought (a replay of whatever
+/// the manager kept, however old), and for a key the manager does not hold.
+let isLive = (store: t, key: string): bool => store.uiLive->Dict.get(key)->Option.getOr(false)
+
+/// What the last snapshot held for a ui key: `None` when it held nothing, or
+/// when no snapshot has arrived.
+let snapshotUi = (store: t, key: string): option<JSON.t> => store.uiSnapshot->Dict.get(key)
+
+/// Whether the manager has answered at least once.
+let hydrated = (store: t): bool => store.snapshots > 0
+
+/// Called after every snapshot has been applied (each connect, each resync).
+let subscribeSnapshot = (store: t, l: listener): (unit => unit) => {
+  store.snapshotListeners->Array.push(l)
+  () => store.snapshotListeners = store.snapshotListeners->Array.filter(x => x !== l)
 }

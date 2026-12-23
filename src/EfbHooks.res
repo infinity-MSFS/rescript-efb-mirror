@@ -124,3 +124,20 @@ let usePublishSimVar = (~key: string, ~value: JSON.t): unit => {
     None
   }, (key, value))
 }
+
+@doc("
+How many snapshots the manager has sent this client: 0 until it has answered,
+one more at every connect and resync. A component re-renders when it moves.
+
+Read the snapshot's facts (`EfbStore.snapshotUi`, `EfbStore.isLive`) from the
+store when the effect runs, never from a callback registered in an effect: a
+manager that is already up answers before a new page's first effects have
+run, so a listener subscribed there misses the first snapshot.
+")
+let useSnapshots = (): int => {
+  let ctx = EfbProvider.useCtx()
+  let store = ctx.store
+  let subscribe = (notify: unit => unit) => EfbStore.subscribeSnapshot(store, notify)
+  let getSnapshot = () => store.snapshots
+  React.useSyncExternalStore(~subscribe, ~getSnapshot)
+}
